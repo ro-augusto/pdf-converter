@@ -1,0 +1,18 @@
+server {
+    listen 8080;
+    server_name localhost;
+    root /usr/share/nginx/html;
+    client_max_body_size 510m;
+    add_header Cache-Control "no-store" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "no-referrer" always;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location /api/ {
+        proxy_pass http://pdf-converter:8000/;
+        proxy_set_header X-API-Key "${CONVERTER_API_KEY}";
+        proxy_read_timeout 120s;
+    }
+}
