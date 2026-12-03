@@ -1,0 +1,17 @@
+services:
+  web:
+    image: nginx:alpine
+    depends_on:
+      pdf-converter:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      CONVERTER_API_KEY: "${CONVERTER_API_KEY:?configure .env}"
+      NGINX_ENVSUBST_FILTER: "^CONVERTER_API_KEY$"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/demo.conf.template:/etc/nginx/templates/default.conf.template:ro
+    networks:
+      - default
+      - converter_internal

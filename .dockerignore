@@ -1,0 +1,17 @@
+.env
+.git
+__pycache__
+.pytest_cache
+tests
+.env.*
+!.env.example
+.venv
+*.pem
+*.key
+.htpasswd*
+data
+uploads
+output
+logs
+*.zip
+*.pdf
