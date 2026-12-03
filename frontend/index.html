@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Converter</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body><main>
+<header><small>CONVERSÃO DE DOCUMENTOS</small><h1>PDF Converter</h1><p>Converta seus comprovantes em PDF e baixe todos de uma vez.</p></header>
+<section aria-label="Seleção de arquivos">
+<div id="drop" class="drop"><strong>Arraste seus arquivos até aqui</strong><p>Até 100 arquivos · 25 MiB por arquivo · 500 MiB por lote</p><label class="button" for="picker">Selecionar arquivos</label><input id="picker" type="file" multiple></div>
+<div class="toolbar"><strong id="count">0 arquivos</strong><button id="clear" class="secondary" disabled>Limpar seleção</button></div>
+<ul id="files"></ul>
+<button id="convert" disabled>Converter para PDF</button>
+</section>
+<section id="result" hidden aria-label="Resultado"><h2 id="state">Processamento</h2><progress id="progress" max="100" value="0"></progress><p id="summary" role="status" aria-live="polite"></p><button id="resume" class="secondary" hidden>Consultar novamente</button><a id="download" class="button" hidden>Baixar ZIP</a><ul id="details"></ul></section>
+<p id="notice" role="alert"></p>
+<footer>Os resultados ficam disponíveis por aproximadamente 24 horas. Guarde os originais.</footer>
+</main></body></html>
