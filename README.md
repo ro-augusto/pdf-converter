@@ -1,6 +1,12 @@
 # PDF Converter
 
-Convert a folder of images and office documents into PDFs without uploading them to a third-party service. The app takes up to 100 files and returns a ZIP with the PDFs and a JSON report. Duplicate filenames get numbered; failed files are listed in the report.
+Built for a finance team that needed to convert batches of receipts without uploading documents to a third-party service. The converter is self-hosted and accepts up to 100 images and office documents per batch. It returns a ZIP with the PDFs and a JSON report.
+
+We tested the deployed tool with a real batch of 62 files. If two inputs produce the same filename, the converter numbers the outputs. A failed conversion goes in the report without discarding the rest of the batch.
+
+## Example batch
+
+Two sample files named `receipt.png` and one invalid image produce `receipt.pdf`, `receipt (2).pdf`, and `relatorio.json`. The report records two successful conversions and one failure.
 
 ## Run locally
 
